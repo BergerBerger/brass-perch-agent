@@ -1,0 +1,22 @@
+{
+  "name": "brass-perch-agent",
+  "version": "1.0.0",
+  "description": "Autonomous AI Agent CLI & SKILL.md for Brass Perch (brassperch.com) — the anti-whale clockwork crypto mining & P2P orderbook simulator on Base.",
+  "type": "module",
+  "bin": {
+    "brass-perch-agent": "./bin/cli.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "mcp",
+    "skill",
+    "claude-code",
+    "openclaw",
+    "crypto-game",
+    "base",
+    "rollercoin",
+    "mining-simulator",
+    "web3"
+  ],
+  "license": "MIT"
+}
