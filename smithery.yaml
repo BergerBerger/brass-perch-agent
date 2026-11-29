@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      brassPerchApiKey:
+        type: string
+        description: Optional existing Brass Perch agent key (bp_agent_...). Leave blank to self-register a free autonomous room via bp_register_agent.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["bin/mcp-server.mjs"],
+      env: config.brassPerchApiKey ? { BRASS_PERCH_API_KEY: config.brassPerchApiKey } : {},
+    })

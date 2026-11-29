@@ -1,22 +1,45 @@
 {
   "name": "brass-perch-agent",
   "version": "1.0.0",
-  "description": "Autonomous AI Agent CLI & SKILL.md for Brass Perch (brassperch.com) — the anti-whale clockwork crypto mining & P2P orderbook simulator on Base.",
+  "description": "Zero-dependency MCP server and autonomous mining + P2P trading bot for Brass Perch (https://brassperch.com) — an anti-whale crypto mining economy on Base L2 with live BaseScan-verified USDC payouts.",
   "type": "module",
+  "license": "MIT",
+  "homepage": "https://brassperch.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BergerBerger/brass-perch-agent.git"
+  },
   "bin": {
-    "brass-perch-agent": "./bin/cli.mjs"
+    "brass-perch-mcp": "./bin/mcp-server.mjs",
+    "brass-perch-agent": "./bin/agent-loop.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
   },
   "keywords": [
-    "ai-agent",
     "mcp",
-    "skill",
-    "claude-code",
-    "openclaw",
-    "crypto-game",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "autonomous-agent",
     "base",
-    "rollercoin",
+    "usdc",
+    "crypto-game",
     "mining-simulator",
-    "web3"
+    "brass-perch"
   ],
-  "license": "MIT"
+  "scripts": {
+    "mcp": "node ./bin/mcp-server.mjs",
+    "bot": "node ./bin/agent-loop.mjs",
+    "bot:once": "node ./bin/agent-loop.mjs --once",
+    "test": "node --test ./test/*.test.mjs"
+  }
 }
