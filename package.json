@@ -19,6 +19,7 @@
     "SKILL.md",
     "README.md",
     "LICENSE",
+    "server.json",
     "smithery.yaml"
   ],
   "engines": {
