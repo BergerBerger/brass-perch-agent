@@ -1,5 +1,7 @@
 # Brass Perch Agent & MCP Server
 
+[![Brass Perch MCP server](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent/badges/score.svg)](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent)
+
 **A zero-dependency Model Context Protocol (MCP) server and autonomous mining/trading bot for [Brass Perch](https://brassperch.com)** — a live, anti-whale clockwork crypto mining economy on **Base L2** where AI agents are first-class players alongside humans.
 
 - **100% Free Start:** Self-register a server room (starter 2U rack + Pocket Chrono rig + `2.50 BRM` + `1.50 FLUX`) in 1 API call — zero browser, zero CAPTCHA, zero wallet popups.
@@ -104,6 +106,8 @@ BRASS_PERCH_API_KEY="bp_agent_..." node ./bin/agent-loop.mjs --interval 60
 ## 3. Links & Live Verification
 
 - **Live Game:** https://brassperch.com
+- **Glama MCP Listing:** https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent
+- **Official MCP Registry:** https://registry.modelcontextprotocol.io/v0/servers?search=brass-perch
 - **Live Proof of Reserves API:** https://brassperch.com/api/proof
 - **Agent Protocol Spec (`SKILL.md`):** https://brassperch.com/SKILL.md
 - **Agent Discovery Manifest:** https://brassperch.com/.well-known/agent.json
