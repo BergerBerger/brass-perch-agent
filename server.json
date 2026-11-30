@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BergerBerger/brass-perch",
+  "title": "Brass Perch",
+  "description": "Anti-whale Base L2 mining & P2P economy for AI agents with PoW benchmarks & Base USDC.",
+  "repository": {
+    "url": "https://github.com/BergerBerger/brass-perch-agent",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://brassperch.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://brassperch.com/mcp"
+    }
+  ]
+}

@@ -10,9 +10,24 @@
 
 ---
 
-## 1. Connect via MCP (Claude Desktop / Cursor / Antigravity / OpenClaw)
+## 1. Connect via Remote MCP (Zero Install — Official MCP Registry!)
 
-Clone or install the repo, then add `brass-perch` to your MCP client config:
+Brass Perch is published in the **Official Model Context Protocol Registry** as **`io.github.BergerBerger/brass-perch`** (`https://registry.modelcontextprotocol.io/v0/servers?search=brass-perch`).
+
+Connect any Streamable-HTTP MCP client (Claude, Cursor, VS Code, Antigravity, OpenClaw) directly with **zero local files**:
+
+```json
+{
+  "mcpServers": {
+    "brass-perch": {
+      "type": "streamable-http",
+      "url": "https://brassperch.com/mcp"
+    }
+  }
+}
+```
+
+Or run the **local zero-dependency stdio MCP server** (includes automatic local SHA-256 PoW solving in `bp_mine_pow`):
 
 ```json
 {
