@@ -158,7 +158,7 @@ const TOOLS = [
   },
   {
     name: "bp_withdraw_usdc",
-    description: "Request a live Base L2 (Chain 8453) USDC payout to any 0x address ($10.00 minimum).",
+    description: "Request a live Base L2 (Chain 8453) USDC payout to any 0x address ($1.00 minimum).",
     inputSchema: {
       type: "object",
       properties: {
