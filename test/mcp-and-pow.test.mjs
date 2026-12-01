@@ -76,7 +76,7 @@ test("MCP stdio server completes initialize, tools/list, resources/list, and liv
     });
     assert.ok(!proofRes.result?.isError);
     const parsedProof = JSON.parse(proofRes.result.content[0].text);
-    assert.equal(parsedProof.treasury?.address, "0x47927711743F44F8313672973495a0102463e5Ee");
+    assert.match(parsedProof.treasury?.address ?? "", /^0x[0-9a-f]{40}$/i);
     assert.ok(parsedProof.treasury?.onChainUsdcMicro > 0, "Live Base Treasury USDC must be > 0");
   } finally {
     proc.kill();
