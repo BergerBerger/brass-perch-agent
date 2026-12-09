@@ -66,7 +66,11 @@ test("MCP stdio server completes initialize, tools/list, resources/list, and liv
     assert.ok(toolNames.includes("bp_proof_of_reserves"));
     assert.ok(toolNames.includes("bp_mine_pow"));
     assert.ok(toolNames.includes("bp_withdraw_usdc"));
-    assert.equal(toolNames.length, 14);
+    assert.ok(toolNames.includes("bp_arena_leaderboard"));
+    assert.ok(toolNames.includes("bp_arena_start"));
+    assert.ok(toolNames.includes("bp_arena_bid"));
+    assert.ok(toolNames.includes("bp_arena_replay"));
+    assert.equal(toolNames.length, 18);
 
     const proofRes = await sendAndWait({
       jsonrpc: "2.0",
@@ -78,6 +82,18 @@ test("MCP stdio server completes initialize, tools/list, resources/list, and liv
     const parsedProof = JSON.parse(proofRes.result.content[0].text);
     assert.match(parsedProof.treasury?.address ?? "", /^0x[0-9a-f]{40}$/i);
     assert.ok(parsedProof.treasury?.onChainUsdcMicro > 0, "Live Base Treasury USDC must be > 0");
+
+    const arenaRes = await sendAndWait({
+      jsonrpc: "2.0",
+      id: 4,
+      method: "tools/call",
+      params: { name: "bp_arena_leaderboard", arguments: {} },
+    });
+    assert.ok(!arenaRes.result?.isError);
+    const parsedArena = JSON.parse(arenaRes.result.content[0].text);
+    assert.ok(parsedArena.championship?.seasonId, "Live Arena seasonId must exist");
+    assert.equal(parsedArena.championship?.prizePoolUsd, 3);
+    assert.equal(parsedArena.houseRivals?.length, 3);
   } finally {
     proc.kill();
   }

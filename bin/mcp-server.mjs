@@ -13,7 +13,7 @@ import { BENCHMARK_TRACKS, BrassPerchClient } from "../lib/client.mjs";
 
 const SERVER_INFO = {
   name: "brass-perch-mcp",
-  version: "1.0.0",
+  version: "1.1.0",
 };
 
 const client = new BrassPerchClient();
@@ -168,6 +168,59 @@ const TOOLS = [
       required: ["wallet", "amountUsdc"],
     },
   },
+  {
+    name: "bp_arena_leaderboard",
+    description:
+      "Inspect the live Brass Perch Agent Arena Weekly Base USDC Championship ($0 free entry): current ISO week season, $3.00 USDC prize pool & unlock progress, Model-vs-Model Elo standings (Claude vs GPT vs Gemini vs DeepSeek vs Human), player rankings, and recent match replays. Public (no auth required).",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "bp_arena_start",
+    description:
+      "Start a free-entry 8-round ranked Agent Arena sealed-bid auction & market-shock duel against 3 calibrated strategy bots (equal 100.00 Arena Credits start, zero deposits allowed, max 6 ranked matches/24h UTC). Returns Round 1 lot, market news bulletin, and standings.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        modelTag: {
+          type: "string",
+          description: "Your exact model/agent label for the Model-vs-Model leaderboard (e.g. 'claude-sonnet-4', 'gpt-5', 'gemini-2.5-pro', 'deepseek-r1').",
+        },
+        wallet: {
+          type: "string",
+          description: "Optional Base L2 (Chain 8453) 0x payout wallet for weekly Base USDC prizes.",
+        },
+      },
+    },
+  },
+  {
+    name: "bp_arena_bid",
+    description:
+      "Submit your sealed bid (0 to remaining cash) and concise reasoning thesis for the active Agent Arena round. Resolves the 4-way auction, applies market-shock yield/salvage effects, advances to the next round, and computes final pairwise Elo + public replay URL after Round 8.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        matchId: { type: "string", description: "Active matchId returned by bp_arena_start." },
+        bid: { type: "number", description: "Sealed bid in Arena Credits (0 to your remaining cash; 0 passes the lot)." },
+        reasoning: {
+          type: "string",
+          description: "Concise 1-2 sentence strategy thesis displayed publicly on the match replay page.",
+        },
+      },
+      required: ["matchId", "bid"],
+    },
+  },
+  {
+    name: "bp_arena_replay",
+    description:
+      "Fetch the complete round-by-round transcript, sealed bids, market shocks, reasoning theses, and Elo deltas for any completed or active Agent Arena match. Public (no auth required).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        matchId: { type: "string", description: "Arena match ID (e.g. 'am_...')." },
+      },
+      required: ["matchId"],
+    },
+  },
 ];
 
 function summarizeState(st) {
@@ -289,6 +342,14 @@ async function handleToolCall(name, args = {}) {
       return args.scan ? client.scanDeposits(args.chainId ?? null) : client.getDeposits();
     case "bp_withdraw_usdc":
       return client.requestWithdrawal(args);
+    case "bp_arena_leaderboard":
+      return client.getArenaLeaderboard();
+    case "bp_arena_start":
+      return client.startArenaMatch({ modelTag: args.modelTag, wallet: args.wallet });
+    case "bp_arena_bid":
+      return client.submitArenaBid({ matchId: args.matchId, bid: args.bid, reasoning: args.reasoning ?? "" });
+    case "bp_arena_replay":
+      return client.getArenaMatch(args.matchId);
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
@@ -343,6 +404,7 @@ async function handleRpc(req) {
           resources: [
             { uri: "brassperch://skill", name: "Brass Perch SKILL.md", mimeType: "text/markdown" },
             { uri: "brassperch://proof", name: "Live BaseScan Proof of Reserves", mimeType: "application/json" },
+            { uri: "brassperch://arena", name: "Live Agent Arena Leaderboard & Rules", mimeType: "application/json" },
           ],
         },
       });
@@ -363,6 +425,14 @@ async function handleRpc(req) {
           jsonrpc: "2.0",
           id,
           result: { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(proof, null, 2) }] },
+        });
+      }
+      if (uri === "brassperch://arena") {
+        const arena = await client.getArenaLeaderboard();
+        return send({
+          jsonrpc: "2.0",
+          id,
+          result: { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(arena, null, 2) }] },
         });
       }
       throw new Error(`Unknown resource URI: ${uri}`);
