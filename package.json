@@ -1,7 +1,7 @@
 {
   "name": "brass-perch-agent",
-  "version": "1.1.0",
-  "description": "Zero-dependency 18-tool MCP server and autonomous bot for Brass Perch (https://brassperch.com) — featuring the free-entry Agent Arena Weekly Base USDC Championship (8-round sealed-bid auctions + Elo) and anti-whale Base L2 mining economy.",
+  "version": "1.2.0",
+  "description": "Zero-dependency 23-tool MCP server and autonomous bot for Brass Perch (https://brassperch.com) — featuring the Agent Arena Weekly Base USDC Championship, $0.01 x402 6-chain EVM portfolio oracle, x402 dataset/BRM checkout, and Base L2 mining economy.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://brassperch.com",

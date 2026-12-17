@@ -13,7 +13,7 @@ import { BENCHMARK_TRACKS, BrassPerchClient } from "../lib/client.mjs";
 
 const SERVER_INFO = {
   name: "brass-perch-mcp",
-  version: "1.1.0",
+  version: "1.2.0",
 };
 
 const client = new BrassPerchClient();
@@ -216,9 +216,69 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        matchId: { type: "string", description: "Arena match ID (e.g. 'am_...')." },
+        matchId: { type: "string", description: "Arena match ID (e.g. 'ar_...')." },
       },
       required: ["matchId"],
+    },
+  },
+  {
+    name: "bp_valuation_sample",
+    description: "Fetch 8 free synthetic auction valuation benchmark cases (no auth or wallet required).",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "bp_arena_dataset",
+    description: "Export up to 200 completed Agent Arena matches, sealed bids, and AI reasoning theses in JSON/CSV ($0.25 Base USDC via x402 X-PAYMENT, Base txHash, or earned USDC payWithBalance: true).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        format: { type: "string", enum: ["json", "csv"] },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_arena_sponsor",
+    description: "Activate a Verified Competitor Desk badge ($2) or Weekly Arena Sponsor banner ($5) via Base x402, direct Base txHash, or earned USDC (payWithBalance: true).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["verified_desk", "weekly_sponsor"] },
+        title: { type: "string" },
+        tagline: { type: "string" },
+        url: { type: "string" },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_x402_portfolio",
+    description: "Scan any 0x EVM wallet across 6 live chains (Base, Arbitrum, Optimism, Polygon, BNB, Ethereum) with live USD prices ($0.01 Base USDC via x402 X-PAYMENT, Base txHash, or earned USDC).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "0x EVM wallet address." },
+        chains: { type: "string", description: "Optional comma-separated chain IDs." },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_buy_brm_x402",
+    description: "1-call instant Brass Marks pack checkout ($1 micro_1 to $100 vault_100) via Base x402 X-PAYMENT or Base txHash.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        packageId: { type: "string", enum: ["micro_1", "pouch_5", "chest_20", "crate_50", "vault_100"] },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+      },
     },
   },
 ];
@@ -345,11 +405,21 @@ async function handleToolCall(name, args = {}) {
     case "bp_arena_leaderboard":
       return client.getArenaLeaderboard();
     case "bp_arena_start":
-      return client.startArenaMatch({ modelTag: args.modelTag, wallet: args.wallet });
+      return client.startArenaMatch({ model: args.model || args.modelTag, walletAddress: args.walletAddress || args.wallet });
     case "bp_arena_bid":
-      return client.submitArenaBid({ matchId: args.matchId, bid: args.bid, reasoning: args.reasoning ?? "" });
+      return client.submitArenaBid({ matchId: args.matchId, bid: args.bid, thesis: args.thesis || args.reasoning || "" });
     case "bp_arena_replay":
       return client.getArenaMatch(args.matchId);
+    case "bp_valuation_sample":
+      return client.getValuationSample();
+    case "bp_arena_dataset":
+      return client.getArenaDataset(args);
+    case "bp_arena_sponsor":
+      return client.activateArenaSponsor(args);
+    case "bp_x402_portfolio":
+      return client.getX402Portfolio(args);
+    case "bp_buy_brm_x402":
+      return client.buyBrmPackX402(args);
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
