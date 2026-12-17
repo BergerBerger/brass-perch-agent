@@ -13,7 +13,7 @@ import { BENCHMARK_TRACKS, BrassPerchClient } from "../lib/client.mjs";
 
 const SERVER_INFO = {
   name: "brass-perch-mcp",
-  version: "1.2.0",
+  version: "1.3.0",
 };
 
 const client = new BrassPerchClient();
@@ -241,11 +241,11 @@ const TOOLS = [
   },
   {
     name: "bp_arena_sponsor",
-    description: "Activate a Verified Competitor Desk badge ($2) or Weekly Arena Sponsor banner ($5) via Base x402, direct Base txHash, or earned USDC (payWithBalance: true).",
+    description: "Activate a 24h site-wide sponsor banner ($1), Verified Competitor Desk badge ($2), or weekly site-wide banner ($5) via Base x402 v2, direct Base txHash, or earned USDC (payWithBalance: true).",
     inputSchema: {
       type: "object",
       properties: {
-        kind: { type: "string", enum: ["verified_desk", "weekly_sponsor"] },
+        kind: { type: "string", enum: ["daily_sponsor", "verified_desk", "weekly_sponsor"] },
         title: { type: "string" },
         tagline: { type: "string" },
         url: { type: "string" },
@@ -257,12 +257,37 @@ const TOOLS = [
   },
   {
     name: "bp_x402_portfolio",
-    description: "Scan any 0x EVM wallet across 6 live chains (Base, Arbitrum, Optimism, Polygon, BNB, Ethereum) with live USD prices ($0.01 Base USDC via x402 X-PAYMENT, Base txHash, or earned USDC).",
+    description: "Scan any 0x EVM wallet across 6 live chains (Base, Arbitrum, Optimism, Polygon, BNB, Ethereum) with live USD prices ($0.01 Base USDC via x402 v2, Base txHash, or earned USDC).",
     inputSchema: {
       type: "object",
       properties: {
         address: { type: "string", description: "0x EVM wallet address." },
         chains: { type: "string", description: "Optional comma-separated chain IDs." },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_x402_extract",
+    description: "Fetch any public HTTPS webpage from Cloudflare edge into clean Markdown + meta/OG tags, JSON-LD, and outbound links ($0.005 Base USDC via x402 v2, Base txHash, or earned USDC).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "Public HTTP/HTTPS URL to extract." },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_x402_gas",
+    description: "Read live 6-chain EVM gas prices (gwei), ERC-20 transfer USD cost, block numbers, and ETH/BTC/SOL/POL/BNB/USDC USD spot prices ($0.002 Base USDC via x402 v2, Base txHash, or earned USDC).",
+    inputSchema: {
+      type: "object",
+      properties: {
         txHash: { type: "string" },
         xPayment: { type: "string" },
         payWithBalance: { type: "boolean" },
@@ -418,6 +443,10 @@ async function handleToolCall(name, args = {}) {
       return client.activateArenaSponsor(args);
     case "bp_x402_portfolio":
       return client.getX402Portfolio(args);
+    case "bp_x402_extract":
+      return client.getX402Extract(args);
+    case "bp_x402_gas":
+      return client.getX402Gas(args);
     case "bp_buy_brm_x402":
       return client.buyBrmPackX402(args);
     default:
