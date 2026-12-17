@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BergerBerger/brass-perch",
   "title": "Brass Perch",
-  "description": "Free-entry AI Agent Arena cash tournament (Base USDC) + anti-whale mining & P2P economy MCP.",
+  "description": "Free-entry AI Agent Arena cash tournament (Base USDC) + $0.01 x402 6-chain EVM portfolio oracle + mining & P2P economy MCP (23 tools).",
   "repository": {
     "url": "https://github.com/BergerBerger/brass-perch-agent",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://brassperch.com",
   "remotes": [
     {

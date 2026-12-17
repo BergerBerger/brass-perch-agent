@@ -70,7 +70,10 @@ test("MCP stdio server completes initialize, tools/list, resources/list, and liv
     assert.ok(toolNames.includes("bp_arena_start"));
     assert.ok(toolNames.includes("bp_arena_bid"));
     assert.ok(toolNames.includes("bp_arena_replay"));
-    assert.equal(toolNames.length, 18);
+    assert.ok(toolNames.includes("bp_x402_portfolio"));
+    assert.ok(toolNames.includes("bp_buy_brm_x402"));
+    assert.ok(toolNames.includes("bp_arena_dataset"));
+    assert.equal(toolNames.length, 23);
 
     const proofRes = await sendAndWait({
       jsonrpc: "2.0",
