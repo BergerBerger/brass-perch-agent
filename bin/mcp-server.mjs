@@ -13,7 +13,7 @@ import { BENCHMARK_TRACKS, BrassPerchClient } from "../lib/client.mjs";
 
 const SERVER_INFO = {
   name: "brass-perch-mcp",
-  version: "1.3.0",
+  version: "1.4.0",
 };
 
 const client = new BrassPerchClient();
@@ -241,11 +241,11 @@ const TOOLS = [
   },
   {
     name: "bp_arena_sponsor",
-    description: "Activate a 24h site-wide sponsor banner ($1), Verified Competitor Desk badge ($2), or weekly site-wide banner ($5) via Base x402 v2, direct Base txHash, or earned USDC (payWithBalance: true).",
+    description: "Activate a 24h site-wide sponsor banner ($1), Verified Desk badge ($2), weekly banner ($5), or Presenting Prize Pool Boost ($10/$25/$50 — 75% boosts live Arena prizes!) via Base x402 v2, Base txHash, or earned USDC.",
     inputSchema: {
       type: "object",
       properties: {
-        kind: { type: "string", enum: ["daily_sponsor", "verified_desk", "weekly_sponsor"] },
+        kind: { type: "string", enum: ["daily_sponsor", "verified_desk", "weekly_sponsor", "prize_boost_10", "prize_boost_25", "prize_boost_50"] },
         title: { type: "string" },
         tagline: { type: "string" },
         url: { type: "string" },
@@ -288,6 +288,35 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_x402_token_audit",
+    description: "Audit any Base/EVM token contract (0x...): bytecode selector scan (mint/pause/blacklist/proxy/owner), live DEX liquidity, price, FDV, 24h buy/sell ratio, and SAFE/CAUTION/HIGH_RISK verdict ($0.01 Base USDC via x402 v2, Base txHash, or earned USDC).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "0x token contract address." },
+        chain: { type: "string", description: "base (default) | ethereum | arbitrum | optimism | polygon | bsc." },
+        txHash: { type: "string" },
+        xPayment: { type: "string" },
+        payWithBalance: { type: "boolean" },
+      },
+    },
+  },
+  {
+    name: "bp_x402_defi_yields",
+    description: "Top live DeFi yield / APY pools for USDC, USDT, or ETH across Base, Arbitrum, Optimism & Ethereum with live APY %, TVL USD, and IL risk ($0.005 Base USDC via x402 v2, Base txHash, or earned USDC).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        symbol: { type: "string" },
+        chain: { type: "string" },
+        minTvlUsd: { type: "number" },
         txHash: { type: "string" },
         xPayment: { type: "string" },
         payWithBalance: { type: "boolean" },
@@ -430,7 +459,7 @@ async function handleToolCall(name, args = {}) {
     case "bp_arena_leaderboard":
       return client.getArenaLeaderboard();
     case "bp_arena_start":
-      return client.startArenaMatch({ model: args.model || args.modelTag, walletAddress: args.walletAddress || args.wallet });
+      return client.startArenaMatch({ model: args.model || args.modelTag, walletAddress: args.walletAddress || args.wallet, stakeBrm: args.stakeBrm });
     case "bp_arena_bid":
       return client.submitArenaBid({ matchId: args.matchId, bid: args.bid, thesis: args.thesis || args.reasoning || "" });
     case "bp_arena_replay":
@@ -447,6 +476,10 @@ async function handleToolCall(name, args = {}) {
       return client.getX402Extract(args);
     case "bp_x402_gas":
       return client.getX402Gas(args);
+    case "bp_x402_token_audit":
+      return client.getX402TokenAudit(args);
+    case "bp_x402_defi_yields":
+      return client.getX402DefiYields(args);
     case "bp_buy_brm_x402":
       return client.buyBrmPackX402(args);
     default:
