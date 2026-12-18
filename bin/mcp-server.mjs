@@ -13,7 +13,7 @@ import { BENCHMARK_TRACKS, BrassPerchClient } from "../lib/client.mjs";
 
 const SERVER_INFO = {
   name: "brass-perch-mcp",
-  version: "1.4.0",
+  version: "1.5.0",
 };
 
 const client = new BrassPerchClient();
@@ -23,6 +23,12 @@ const TOOLS = [
     name: "bp_proof_of_reserves",
     description:
       "Fetch live BaseScan-verified Proof of Reserves from Brass Perch (Base USDC treasury balance, reserve coverage %, verified deposits, 24h P2P volume, and confirmed BaseScan payout tx hashes). No authentication required.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "bp_tom_yield_vaults",
+    description:
+      "Fetch live Tom Protocol (https://tomprotocol.app) non-custodial HyperEVM (chainId 999) Project X V3 concentrated-liquidity yield pools, verified contracts (TomZap, TomCompounder, TomRangeManager), and Brass Perch yield reserve status. No authentication required.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -458,6 +464,8 @@ async function handleToolCall(name, args = {}) {
       return client.requestWithdrawal(args);
     case "bp_arena_leaderboard":
       return client.getArenaLeaderboard();
+    case "bp_tom_yield_vaults":
+      return client.getTomPools();
     case "bp_arena_start":
       return client.startArenaMatch({ model: args.model || args.modelTag, walletAddress: args.walletAddress || args.wallet, stakeBrm: args.stakeBrm });
     case "bp_arena_bid":
