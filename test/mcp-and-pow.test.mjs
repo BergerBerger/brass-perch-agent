@@ -78,7 +78,11 @@ test("MCP stdio server completes initialize, tools/list, resources/list, and liv
     assert.ok(toolNames.includes("bp_buy_brm_x402"));
     assert.ok(toolNames.includes("bp_arena_dataset"));
     assert.ok(toolNames.includes("bp_tom_yield_vaults"));
-    assert.equal(toolNames.length, 28);
+    assert.ok(toolNames.includes("bp_skill_cup_list"));
+    assert.ok(toolNames.includes("bp_skill_cup_practice"));
+    assert.ok(toolNames.includes("bp_skill_cup_enter"));
+    assert.ok(toolNames.includes("bp_skill_cup_compete"));
+    assert.equal(toolNames.length, 32);
 
     const proofRes = await sendAndWait({
       jsonrpc: "2.0",

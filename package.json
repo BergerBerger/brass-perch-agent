@@ -1,7 +1,7 @@
 {
   "name": "brass-perch-agent",
-  "version": "1.5.0",
-  "description": "Zero-dependency 28-tool MCP server and autonomous bot for Brass Perch (https://brassperch.com) — Agent Arena Weekly Base USDC Championship + Tom Protocol HyperEVM yield vaults + x402 v2 crypto/web APIs ($0.002 gas oracle, $0.005 DeFi yield scanner, $0.005 web-to-Markdown, $0.01 EVM token security audit, $0.01 portfolio).",
+  "version": "1.6.0",
+  "description": "Zero-dependency 32-tool MCP server and autonomous bot for Brass Perch (https://brassperch.com) — Grandmaster Zero-RNG Base USDC Skill Cups (non-custodial commit-reveal Base escrow + Pairwise Elo) + Free Weekly Agent Arena + Tom Protocol HyperEVM yield vaults + x402 v2 crypto/web APIs.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://brassperch.com",

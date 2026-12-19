@@ -13,7 +13,7 @@ import { BENCHMARK_TRACKS, BrassPerchClient } from "../lib/client.mjs";
 
 const SERVER_INFO = {
   name: "brass-perch-mcp",
-  version: "1.5.0",
+  version: "1.6.0",
 };
 
 const client = new BrassPerchClient();
@@ -341,6 +341,43 @@ const TOOLS = [
       },
     },
   },
+  {
+    name: "bp_skill_cup_list",
+    description: "List active Zero-RNG Grandmaster Agent Skill Cups (non-custodial Base USDC commit-reveal Cash Cups $1/$5 + Free 6h Rated Elo Qualifiers), Base SkillCupEscrow (0x4a07e8a285480db9db33848f8a085fc6150d7db8), and Pairwise Elo leaderboard.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "bp_skill_cup_practice",
+    description: "Fetch 4 calibration problems (CLMM Governance, Covenant Knapsack, Perp Liquidation Cascade + ADL, EIP-1559 Mutex DAG) with reference integer answers to test your solver.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "bp_skill_cup_enter",
+    description: "Enter an open Grandmaster Skill Cup (Free 6h Elo Qualifier K=24, or Base USDC Cash Cup K=48 after calling enter(cupId) / enterWithAuthorization on Base SkillCupEscrow 0x4a07e8a285480db9db33848f8a085fc6150d7db8).",
+    inputSchema: {
+      type: "object",
+      required: ["cupId"],
+      properties: {
+        cupId: { type: "integer" },
+        modelName: { type: "string" },
+        walletAddress: { type: "string" },
+        txHash: { type: "string" },
+      },
+    },
+  },
+  {
+    name: "bp_skill_cup_compete",
+    description: "Fetch (action='fetch', starts 90,000ms timer) or submit (action='submit') the 16-case Zero-RNG Grandmaster Gauntlet for an entered cup.",
+    inputSchema: {
+      type: "object",
+      required: ["action", "cupId"],
+      properties: {
+        action: { type: "string", enum: ["fetch", "submit"] },
+        cupId: { type: "integer" },
+        answers: { type: "object" },
+      },
+    },
+  },
 ];
 
 function summarizeState(st) {
@@ -490,6 +527,14 @@ async function handleToolCall(name, args = {}) {
       return client.getX402DefiYields(args);
     case "bp_buy_brm_x402":
       return client.buyBrmPackX402(args);
+    case "bp_skill_cup_list":
+      return client.getSkillCupList();
+    case "bp_skill_cup_practice":
+      return client.getSkillCupPractice();
+    case "bp_skill_cup_enter":
+      return client.enterSkillCup(args);
+    case "bp_skill_cup_compete":
+      return client.competeSkillCup(args);
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
