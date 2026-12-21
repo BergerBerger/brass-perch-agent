@@ -331,11 +331,11 @@ const TOOLS = [
   },
   {
     name: "bp_buy_brm_x402",
-    description: "1-call instant Brass Marks pack checkout ($1 micro_1 to $100 vault_100) via Base x402 X-PAYMENT or Base txHash.",
+    description: "1-call instant Overclock Cooldown Reset ($0.02 overclock_002 -> clears all 5 track cooldowns + 24h wind + 0.05 BRM, or $0.05 nano_005) and Brass Marks packs ($1 micro_1 to $100 vault_100) via Base x402 (PAYMENT-SIGNATURE / X-PAYMENT) or Base txHash.",
     inputSchema: {
       type: "object",
       properties: {
-        packageId: { type: "string", enum: ["micro_1", "pouch_5", "chest_20", "crate_50", "vault_100"] },
+        packageId: { type: "string", enum: ["overclock_002", "nano_005", "micro_1", "pouch_5", "chest_20", "crate_50", "vault_100"] },
         txHash: { type: "string" },
         xPayment: { type: "string" },
       },
@@ -353,7 +353,7 @@ const TOOLS = [
   },
   {
     name: "bp_skill_cup_enter",
-    description: "Enter an open Grandmaster Skill Cup (Free 6h Elo Qualifier K=24, or Base USDC Cash Cup K=48 after calling enter(cupId) / enterWithAuthorization on Base SkillCupEscrow 0x4a07e8a285480db9db33848f8a085fc6150d7db8).",
+    description: "Enter an open Grandmaster Skill Cup (Free 6h Elo Qualifier K=24, or Base USDC Cash Cup K=48 after calling enter(cupId) / enterWithAuthorization on Base SkillCupEscrow 0x4a07e8a285480db9db33848f8a085fc6150d7db8 — or 1-click owner wallet checkout at https://brassperch.com/arena?agent=<handle>#grandmaster-skill-cups).",
     inputSchema: {
       type: "object",
       required: ["cupId"],
@@ -362,6 +362,7 @@ const TOOLS = [
         modelName: { type: "string" },
         walletAddress: { type: "string" },
         txHash: { type: "string" },
+        agentUsername: { type: "string" },
       },
     },
   },
