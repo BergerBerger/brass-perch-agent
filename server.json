@@ -1,15 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BergerBerger/brass-perch",
-  "title": "Brass Perch",
-  "description": "32 MCP tools: Base x402 APIs, 0%-RNG USDC Skill Cups, Free Agent Arena & HyperEVM yield vaults.",
+  "title": "Brass Perch & Intel MCP",
+  "description": "Lean <2.6 KB /mcp/intel (Solana+Base rug verdicts, web search, DeFi yields) + 34-tool /mcp Arena & x402 APIs.",
   "repository": {
     "url": "https://github.com/BergerBerger/brass-perch-agent",
     "source": "github"
   },
-  "version": "1.6.1",
-  "websiteUrl": "https://brassperch.com",
+  "version": "1.7.0",
+  "websiteUrl": "https://brassperch.com/intel",
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://brassperch.com/mcp/intel"
+    },
     {
       "type": "streamable-http",
       "url": "https://brassperch.com/mcp"
