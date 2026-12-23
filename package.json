@@ -1,6 +1,6 @@
 {
   "name": "brass-perch-agent",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Zero-dependency MCP server (/mcp 34 tools + lean <2.6 KB /mcp/intel 6-tool Crypto Security, Solana+Base Token Verdict, Web Search & DeFi Yields MCP) and autonomous bot for Brass Perch (https://brassperch.com) — Base + Solana USDC x402 v2 APIs, $1-$10 prepaid bp_pro_* Bearer keys, Grandmaster Zero-RNG Skill Cups, Free Weekly Agent Arena & Tom Protocol HyperEVM yield vaults.",
   "type": "module",
   "license": "MIT",
