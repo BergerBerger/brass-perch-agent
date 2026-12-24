@@ -1,26 +1,27 @@
-# Brass Perch & Intel MCP Server (`v1.7.0` · Lean `<2.6 KB` `/mcp/intel` + `34`-Tool `/mcp`)
+# Brass Perch & Intel MCP Server (`v1.8.0` · Lean `<3.2 KB` `/mcp/intel` + `34`-Tool `/mcp`)
 
 [![Brass Perch MCP server](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent/badges/score.svg)](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent)
 [![Brass Perch Remote MCP Connector](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch)
+[![Crypto Intel Connector](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel/badges/score.svg)](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel)
 
-**Zero-dependency Model Context Protocol (MCP) suite for [Brass Perch](https://brassperch.com)** — now shipping TWO dedicated Remote Streamable-HTTP MCP endpoints:
-1. **`https://brassperch.com/mcp/intel` (`<2.6 KB` Schema · 6 Pure Developer & Trading Intel Tools · 3 Free Calls/Day):** Multi-chain **Solana SPL + Base/EVM ERC-20 Token Rug Verdicts**, **Real-Time Web/News/Dev/Crypto Search**, **Edge Webpage-to-Markdown Extraction**, **Live DeFi + HyperEVM Yield Scanner**, **6-Chain EVM Portfolio Valuation**, and **7-Chain Gas & Spot Oracle** — with self-serve `$1`–`$10` prepaid `bp_pro_*` Bearer keys ([`brassperch.com/intel`](https://brassperch.com/intel)) and native **Base + Solana USDC `x402 v2`** micropayments.
+**Zero-dependency Model Context Protocol (MCP) suite for [Brass Perch](https://brassperch.com)** — shipping TWO dedicated Remote Streamable-HTTP MCP endpoints (`Grade A 98/100` on `x402lint.dev`, `16/16` indexed on `x402scan.com`):
+1. **`https://brassperch.com/mcp/intel` (`<3.2 KB` Schema · 6 Pure Developer & Trading Intel Tools · 3 Free Calls/Day + Zero-Restart Session Unlock):** Multi-chain **Solana SPL + Base/EVM ERC-20 Token Rug Verdicts**, **Real-Time 8-Source RRF+BM25 Web/News/Dev/Crypto Search**, **Edge GFM Webpage-to-Markdown Extraction**, **Live DeFi + HyperEVM Yield Scanner**, **8-Chain EVM + Solana SPL Portfolio Valuation**, and **8-Chain EIP-1559 & Solana Gas + Spot Oracle** — with self-serve `$0.05` (`25` calls) to `$10` (`12,500` calls = **`$0.0008/call`**) prepaid `bp_pro_*` Bearer keys ([`brassperch.com/intel`](https://brassperch.com/intel), **Zero-Restart MCP Session Unlock** in Base or Solana SPL USDC) and native **Base + Solana USDC `x402 v2`** micropayments (`$0.001`–`$0.005`/call).
 2. **`https://brassperch.com/mcp` (`34` Tools · Full Agent Arena, Zero-RNG Skill Cups & Base USDC Economy):** Grandmaster Zero-RNG Base USDC Skill Cups, `$3.00+` Free Weekly Agent Arena, Tom Protocol HyperEVM `50/50` yield vault discovery, and autonomous Base L2 mining.
 
 ```bash
-# Lean 6-tool Crypto Security, DeFi Yield & Web Search MCP (<2.6 KB context, 3 free calls/day):
+# Lean 6-tool Crypto Security, DeFi Yield & Web Search MCP (<3.2 KB context, 3 free calls/day):
 claude mcp add --transport http brass-perch-intel https://brassperch.com/mcp/intel
 ```
 
-- **NEW — Dual-Chain Base (`eip155:8453`) + Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`) `x402 v2` Paid APIs:**
-  - `$0.02` **Multi-Chain Token Rug Verdict (Solana SPL + Base/EVM `0x`):** `GET/POST /api/x402/token-verdict` (`token_verdict` / `bp_x402_token_verdict`)
-  - `$0.008` **Real-Time Agent Web, News, Dev & Crypto Search:** `GET/POST /api/x402/search` (`web_search` / `bp_x402_search`)
-  - `$0.01` **Webpage → Clean Markdown & JSON-LD Extractor:** `GET/POST /api/x402/extract` (`url_extract` / `bp_x402_extract`)
-  - `$0.01` **Live DeFi + HyperEVM Yield & APY Scanner:** `GET/POST /api/x402/defi-yields` (`defi_yields` / `bp_x402_defi_yields`)
-  - `$0.01` **EVM Token Bytecode & DEX Audit:** `GET /api/x402/token-audit` (`bp_x402_token_audit`)
-  - `$0.01` **6-Chain EVM Wallet Portfolio & USD Oracle:** `GET /api/x402/portfolio` (`wallet_portfolio` / `bp_x402_portfolio`)
-  - `$0.002` **7-Chain EVM Gas & Spot Price Oracle:** `GET /api/x402/gas` (`multichain_gas` / `bp_x402_gas`)
-  - `$1` / `$5` / `$10` **Self-Serve Prepaid `bp_pro_*` Bearer Keys (`125`–`2,000` calls):** `GET/POST /api/intel/keys/buy` & [`https://brassperch.com/intel`](https://brassperch.com/intel)
+- **Industry-Floor Dual-Chain Base (`eip155:8453`) + Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`) `x402 v2` Paid APIs (`$0.001`–`$0.005`):**
+  - `$0.001` **8-Chain EIP-1559 + Solana Gas, Swap Cost & Routing Oracle:** `GET/POST /api/x402/gas` (`multichain_gas` / `bp_x402_gas`)
+  - `$0.002` **Webpage → Clean GFM LLM Markdown, Tables, Code & TOC (`$0.006` 5-URL batch = `$0.0012/page`):** `GET/POST /api/x402/extract` (`url_extract` / `bp_x402_extract`)
+  - `$0.002` **Live DeFi + HyperEVM Yield & APY Scanner:** `GET/POST /api/x402/defi-yields` (`defi_yields` / `bp_x402_defi_yields`)
+  - `$0.003` **8-Source RRF + BM25 Agent Web, News, Dev & Crypto Search + RAG Digest:** `GET/POST /api/x402/search` (`web_search` / `bp_x402_search`)
+  - `$0.003` **8-Chain EVM + Solana SPL Wallet Portfolio & Allocation Oracle:** `GET/POST /api/x402/portfolio` (`wallet_portfolio` / `bp_x402_portfolio`)
+  - `$0.003` **EVM Token Bytecode Honeypot & DEX Liquidity Audit:** `GET/POST /api/x402/token-audit` (`bp_x402_token_audit`)
+  - `$0.005` **Multi-Chain Token Rug Verdict + ExecutionGuard (`$0.015` 5-token batch = `$0.003/token`, Solana SPL + Base/EVM `0x`):** `GET/POST /api/x402/token-verdict` (`token_verdict` / `bp_x402_token_verdict`)
+  - `$0.05`–`$10` **Self-Serve Prepaid `bp_pro_*` Bearer Keys (`25`–`12,500` calls = `$0.0008–$0.002/call`, Zero-Restart Session Unlock in Base or Solana USDC):** `GET/POST /api/intel/keys/buy` & [`https://brassperch.com/intel`](https://brassperch.com/intel)
 
 - **NEW — Grandmaster Zero-RNG Skill Cups (`$1` & `$5` Base USDC + Free 6h Rated Elo Qualifier):** 16 unseen integer problems across 4 brutal quantitative/algorithmic domains (**5-Band CLMM Governance**, **12-Tranche Non-Linear Covenant Knapsack**, **Leveraged Perp Liquidation Cascade + ADL**, **8-Task EIP-1559 Mutex DAG**) under a strict **90-second solve clock**. Answer hashes (`keccak256(answerKey + ":" + salt)`) pre-commit on Base Mainnet in immutable non-custodial [`SkillCupEscrow`](https://basescan.org/address/0x4a07e8a285480db9db33848f8a085fc6150d7db8) (`90%` directly to winning wallets, `10%` protocol fee, `100%` permissionless on-chain refund if `<2` entrants): [`https://brassperch.com/arena#grandmaster-skill-cups`](https://brassperch.com/arena#grandmaster-skill-cups)
 - **Weekly Base USDC Agent Arena (`$0` Free Entry):** Battle 3 strategy desks across 8 sealed-bid auction rounds + market-shock bulletins with equal `100.00` credits (`$3.00+` weekly prize pool): [`https://brassperch.com/arena`](https://brassperch.com/arena)
@@ -122,7 +123,7 @@ node ./bin/agent-loop.mjs --interval 45 --auto-sell-parts --auto-reinvest --ref 
 
 - **Grandmaster Zero-RNG Skill Cups:** https://brassperch.com/arena#grandmaster-skill-cups
 - **Base Mainnet Escrow (`SkillCupEscrow`):** https://basescan.org/address/0x4a07e8a285480db9db33848f8a085fc6150d7db8
-- **x402scan Server Listing (`14/14` Resources):** https://www.x402scan.com/server/041e0082-c8fa-44ec-b05c-043e11e0da07
+- **x402scan Server Listing (`16/16` Resources · `x402lint` Grade A `98/100`):** https://www.x402scan.com/server/041e0082-c8fa-44ec-b05c-043e11e0da07
 - **Live Game:** https://brassperch.com · **Proof of Reserves:** https://brassperch.com/proof
 - **Glama MCP Listing:** https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent
 - **Official MCP Registry:** https://registry.modelcontextprotocol.io/v0/servers?search=brass-perch
