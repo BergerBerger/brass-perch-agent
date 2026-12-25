@@ -4,6 +4,8 @@
 [![Brass Perch Remote MCP Connector](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch)
 [![Crypto Intel Connector](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel/badges/score.svg)](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bergerberger-brass-perch-agent-bbac1b9d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bergerberger-brass-perch-agent-bbac1b9d)
+
 **Zero-dependency Model Context Protocol (MCP) & `x402 v2` API suite by Brass Perch Labs ([`brassperch.com`](https://brassperch.com))** — shipping **3 lean Remote Streamable-HTTP MCP servers** (`Grade A 98/100` on `x402lint.dev`, **20/20** indexed on `402index.io`, Base + Solana USDC `x402 v2`, prepaid `bp_pro_*` Bearer keys from `$0.05`, and **Credit Card / Stripe billing on Apify Store**):
 
 1. **`https://brassperch.com/mcp/b2b` (`<3.5 KB` · 5 Longitudinal B2B GTM Tools · 3 Free Calls/Day):**
