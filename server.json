@@ -1,15 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BergerBerger/brass-perch",
-  "title": "Brass Perch & Intel MCP",
-  "description": "Solana+Base token rug verdicts, DeFi yields & web search (/mcp/intel) + Agent Arena & x402 (/mcp).",
+  "title": "Brass Perch B2B & Intel MCP",
+  "description": "B2B ATS jobs, domain contacts/DNS stack, Shopify & Form D leads (/mcp/b2b) + crypto (/mcp/intel).",
   "repository": {
     "url": "https://github.com/BergerBerger/brass-perch-agent",
     "source": "github"
   },
-  "version": "1.8.0",
+  "version": "2.0.0",
   "websiteUrl": "https://brassperch.com/intel",
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://brassperch.com/mcp/b2b"
+    },
     {
       "type": "streamable-http",
       "url": "https://brassperch.com/mcp/intel"
