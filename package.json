@@ -1,7 +1,7 @@
 {
   "name": "brass-perch-agent",
-  "version": "2.0.0",
-  "description": "Zero-dependency MCP server (/mcp/b2b 5-tool Longitudinal B2B GTM Suite: Cross-ATS Jobs, Domain Contacts/DNS SaaS-Stack, Shopify Profiler, SEC Form D Funded Startups & App Churn Leads + /mcp/intel 6-tool Crypto Security & Search + /mcp 34 tools) for Brass Perch Labs (https://brassperch.com/intel).",
+  "version": "6.0.0",
+  "description": "Zero-dependency MCP suite (29 intelligence tools across 4 <4.1 KB Remote MCPs: /mcp/b2b, /mcp/intel, /mcp/omni, /mcp/world + /mcp 34 Agent Arena & Skill Cup tools) by Brass Perch Labs (https://brassperch.com/omni).",
   "type": "module",
   "license": "MIT",
   "homepage": "https://brassperch.com",

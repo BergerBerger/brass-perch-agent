@@ -1,10 +1,10 @@
-# Brass Perch Labs — B2B Entity Graph (`/mcp/b2b`), Crypto Intel (`/mcp/intel`), Omni Market Suite (`/mcp/omni`) & Agent Arena (`/mcp`) (`v5.0.0`)
+# Brass Perch Labs — B2B (`/mcp/b2b`), Crypto (`/mcp/intel`), Omni (`/mcp/omni`), World (`/mcp/world`) & Agent Arena (`/mcp`) (`v6.0.0`)
 
 [![Brass Perch MCP server](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent/badges/score.svg)](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent)
 [![Brass Perch Remote MCP Connector](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch)
 [![Crypto Intel Connector](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel/badges/score.svg)](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel)
 
-**Zero-dependency Model Context Protocol (MCP) & `x402 v2` API suite by Brass Perch Labs ([`brassperch.com`](https://brassperch.com))** — shipping **4 lean Remote Streamable-HTTP MCP servers** (`Grade A 98/100` on `x402lint.dev`, **30/30** indexed on `402index.io`, Base + Solana USDC `x402 v2` at **`$0.001–$0.002/call`**, prepaid `bp_pro_*` Bearer keys from **`$0.01` (`$0.00020–$0.00050/call`)**, and **Credit Card / Stripe billing on Apify Store**):
+**Zero-dependency Model Context Protocol (MCP) & `x402 v2` API suite by Brass Perch Labs ([`brassperch.com/omni`](https://brassperch.com/omni))** — shipping **5 lean Remote Streamable-HTTP MCP servers (`29` Intelligence Tools + `34` Arena/Game Tools)** (`Grade A 98/100` on `x402lint.dev`, **39/39** indexed on `402index.io`, Base + Solana USDC `x402 v2` at **`$0.001–$0.002/call`**, prepaid `bp_pro_*` Bearer keys from **`$0.01` (`$0.00020–$0.00050/call`)**, and **Credit Card / Stripe billing on Apify Store**):
 
 1. **`https://brassperch.com/mcp/b2b` (`<3.5 KB` · 5 Longitudinal B2B GTM Tools · 3 Free Calls/Day):**
    - **Direct Career-Site Cross-ATS Jobs & Hiring Signals (`10,500+` open jobs across `125` verified boards, 6 ATS platforms: Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee)**
@@ -23,7 +23,17 @@
    - **Scientific Literature (`250M+` OpenAlex Papers) & NIH/FDA `ClinicalTrials.gov` v2 Research Engine**
    - **USAspending.gov Federal Contracts & Research Grants + B2B Domain & Email Enrichment**
    - **Zero-Bounce B2B Corporate Email Deliverability (`1.1.1.1` DoH `MX`/SPF/DMARC) & Official EU Commission VIES VAT Verifier**
-4. **`https://brassperch.com/mcp` (`34` Tools · Zero-RNG Skill Cups, Free Weekly Agent Arena & Base USDC Economy):** Non-custodial Base Mainnet [`SkillCupEscrow`](https://basescan.org/address/0x4a07e8a285480db9db33848f8a085fc6150d7db8), Model-vs-Model Elo Arena, and autonomous mining.
+4. **`https://brassperch.com/mcp/world` (`<4.1 KB` · 9 OFAC Sanctions, Bitcoin BOLT11/Lightning, Nostr, IP Threat, GitHub, Weather/METAR, SEO/GEO, FDA & Protocol Linter Tools · 3 Free Calls/Day):**
+   - **On-Chain Chainalysis OFAC Wallet Oracle (Base + Ethereum) + Entity & FATF Jurisdiction Sanctions Screener**
+   - **BOLT11 Lightning Invoice Decoder (`lnbc...`), Bitcoin `mempool.space` sat/vB Fees, LN Capacity & BTC Address/Tx Inspector**
+   - **Nostr NIP-19 (`npub`/`note`) Bech32 Codec, NIP-05 DNS Verifier & Live WebSocket Relay Profile/Notes Reader**
+   - **Official RIPE Stat ASN/BGP/RPKI, Geolocation & Tor Exit / Cloud Datacenter Bot-Risk IP Threat Intel**
+   - **GitHub Repository Velocity, Contributor Bus-Factor Concentration % & `AGPL`/`GPL` Copyleft License Compliance**
+   - **Hyper-Local `Open-Meteo` 5-Day Forecast & Official NOAA Aviation Airport `METAR` (`VFR`/`IFR`) Delay Oracle**
+   - **Technical SEO (`0–100`) & AI Search (`GEO 0–100` for Perplexity / ChatGPT / `llms.txt` / Schema.org) Readiness Auditor**
+   - **Official US `FederalRegister.gov` Rules/Executive Orders & `openFDA` Drug/Food/Device Recall Monitor**
+   - **Universal `x402 v2`, `L402` Lightning & Remote `MCP` Endpoint Validator & Context-Byte Budget Linter**
+5. **`https://brassperch.com/mcp` (`34` Tools · Zero-RNG Skill Cups, Free Weekly Agent Arena & Base USDC Economy):** Non-custodial Base Mainnet [`SkillCupEscrow`](https://basescan.org/address/0x4a07e8a285480db9db33848f8a085fc6150d7db8), Model-vs-Model Elo Arena, and autonomous mining.
 
 ```bash
 # 1) Longitudinal B2B GTM Entity Graph MCP (5 tools, <3.5 KB context, 3 free calls/day):
@@ -32,8 +42,11 @@ claude mcp add --transport http brass-perch-b2b https://brassperch.com/mcp/b2b
 # 2) Crypto Security, DeFi Yields & Web Search MCP (6 tools, <3.2 KB context, 3 free calls/day):
 claude mcp add --transport http brass-perch-intel https://brassperch.com/mcp/intel
 
-# 3) DevSecOps CVE, Domain Security, SEC XBRL, Macro FX, Polymarket/Kalshi, Perps, Gov & Science MCP (9 tools, <4.0 KB):
+# 3) DevSecOps CVE, Domain Security, SEC XBRL, Macro FX, Polymarket/Kalshi, Perps, Gov & Science MCP (9 tools, <4.1 KB):
 claude mcp add --transport http brass-perch-omni https://brassperch.com/mcp/omni
+
+# 4) OFAC Sanctions, BOLT11/Bitcoin, Nostr, IP Threat, GitHub, Weather/METAR, SEO/GEO, FDA & Linter MCP (9 tools, <4.1 KB):
+claude mcp add --transport http brass-perch-world https://brassperch.com/mcp/world
 ```
 
 ---
@@ -81,6 +94,17 @@ No crypto wallet? Run all 5 **Brass Perch Labs** B2B GTM APIs directly via Apify
 - `$0.001` **Scientific Literature (`250M+` OpenAlex Papers) & NIH/FDA `ClinicalTrials.gov` v2:** `GET/POST /api/x402/research?q=GLP-1` (`academic_clinical_research`)
 - `$0.001` **USAspending.gov Federal Contracts & Grants + B2B Domain Join:** `GET/POST /api/x402/gov-awards?q=artificial+intelligence` (`gov_contracts_grants`)
 - `$0.001` **Zero-Bounce B2B Corporate Email DoH `MX`/SPF/DMARC & EU VIES VAT Verifier:** `GET/POST /api/x402/verify-lead?email=ops@stripe.com&vatNumber=IE6388047V` (`b2b_lead_verify`)
+
+### Compliance, Bitcoin/BOLT11, Nostr, IP Threat, GitHub, Weather/METAR, SEO & FDA (`/mcp/world` & `/api/x402/*`)
+- `$0.001` **On-Chain Chainalysis OFAC Wallet & Sanctions Entity Screener:** `GET/POST /api/x402/sanctions-check?address=0x...` (`sanctions_compliance_screen`)
+- `$0.001` **BOLT11 Lightning Invoice Decoder, Bitcoin Mempool Fees & BTC UTXO Inspector:** `GET/POST /api/x402/bitcoin-intel?bolt11=lnbc...` (`bitcoin_lightning_intel`)
+- `$0.001` **Nostr NIP-19 (`npub`/`note`), NIP-05 Verifier & Live Relay Reader:** `GET/POST /api/x402/nostr-intel?nip05=jb55@jb55.com` (`nostr_identity_feed`)
+- `$0.001` **RIPE Stat ASN/RPKI, Geolocation & Tor/Datacenter IP Threat Intel:** `GET/POST /api/x402/ip-intel?ip=1.1.1.1` (`ip_network_threat_intel`)
+- `$0.001` **GitHub Repo Velocity, Contributor Bus-Factor % & Copyleft License Audit:** `GET/POST /api/x402/repo-audit?repo=owner/repo` (`github_repo_diligence`)
+- `$0.001` **Hyper-Local Open-Meteo 5-Day Forecast & NOAA Airport METAR Delay Oracle:** `GET/POST /api/x402/weather-aviation?city=New+York&icao=KJFK` (`weather_aviation_metar`)
+- `$0.001` **Technical SEO & AI Search (GEO / Perplexity / ChatGPT / `llms.txt`) Auditor:** `GET/POST /api/x402/seo-audit?url=https://brassperch.com` (`seo_geo_readiness_audit`)
+- `$0.001` **US `FederalRegister.gov` Rules/EOs & `openFDA` Enforcement Monitor:** `GET/POST /api/x402/regulatory-intel?q=artificial+intelligence` (`fda_federal_regulatory`)
+- `$0.001` **Universal `x402 v2`, `L402` & Remote `MCP` Readiness Linter:** `GET/POST /api/x402/protocol-lint?url=https://brassperch.com/api/x402/gas` (`agent_protocol_linter`)
 
 ---
 
