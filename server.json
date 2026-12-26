@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BergerBerger/brass-perch",
-  "title": "Brass Perch B2B & Intel MCP",
-  "description": "B2B ATS jobs, domain contacts/DNS stack, Shopify & Form D leads (/mcp/b2b) + crypto (/mcp/intel).",
+  "title": "Brass Perch Labs — 29-Tool B2B, Crypto, Finance, Security & Science MCP",
+  "description": "4 <4.1KB MCPs: B2B ATS/Shopify/SEC (/mcp/b2b), Crypto (/mcp/intel), SEC XBRL/CVE/Macro (/mcp/omni) & OFAC/BOLT11/Nostr (/mcp/world).",
   "repository": {
     "url": "https://github.com/BergerBerger/brass-perch-agent",
     "source": "github"
   },
-  "version": "2.0.0",
-  "websiteUrl": "https://brassperch.com/intel",
+  "version": "6.0.0",
+  "websiteUrl": "https://brassperch.com/omni",
   "remotes": [
     {
       "type": "streamable-http",
@@ -17,6 +17,14 @@
     {
       "type": "streamable-http",
       "url": "https://brassperch.com/mcp/intel"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://brassperch.com/mcp/omni"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://brassperch.com/mcp/world"
     },
     {
       "type": "streamable-http",
