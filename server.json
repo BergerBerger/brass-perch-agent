@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BergerBerger/brass-perch",
-  "title": "Brass Perch Labs — 29-Tool B2B, Crypto, Finance & Security MCP",
-  "description": "29-tool MCP suite: B2B leads, Crypto, SEC XBRL, OSV CVEs, OFAC sanctions, BOLT11, Nostr & Science.",
+  "title": "Brass Perch Labs — 32-Tool B2B, YouTube, Crypto, SEC & Security MCP",
+  "description": "32-tool MCP suite: B2B leads, YouTube transcripts, Crypto, SEC XBRL, OSV CVEs, OFAC & Polymarket.",
   "repository": {
     "url": "https://github.com/BergerBerger/brass-perch-agent",
     "source": "github"
   },
-  "version": "6.0.0",
+  "version": "6.1.0",
   "websiteUrl": "https://brassperch.com/omni",
   "remotes": [
     {
