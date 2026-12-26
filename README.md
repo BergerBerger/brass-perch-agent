@@ -1,10 +1,10 @@
-# Brass Perch Labs — B2B Entity Graph (`/mcp/b2b`), Crypto Intel (`/mcp/intel`) & Agent Arena (`/mcp`) (`v2.0.0`)
+# Brass Perch Labs — B2B Entity Graph (`/mcp/b2b`), Crypto Intel (`/mcp/intel`), Omni Market Suite (`/mcp/omni`) & Agent Arena (`/mcp`) (`v5.0.0`)
 
 [![Brass Perch MCP server](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent/badges/score.svg)](https://glama.ai/mcp/servers/BergerBerger/brass-perch-agent)
 [![Brass Perch Remote MCP Connector](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.BergerBerger/brass-perch)
 [![Crypto Intel Connector](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel/badges/score.svg)](https://glama.ai/mcp/connectors/com.brassperch/crypto-intel)
 
-**Zero-dependency Model Context Protocol (MCP) & `x402 v2` API suite by Brass Perch Labs ([`brassperch.com`](https://brassperch.com))** — shipping **3 lean Remote Streamable-HTTP MCP servers** (`Grade A 98/100` on `x402lint.dev`, **20+** indexed on `402index.io`, Base + Solana USDC `x402 v2` at **`$0.001–$0.002/call`**, prepaid `bp_pro_*` Bearer keys from **`$0.01` (`$0.00020–$0.00050/call`)**, and **Credit Card / Stripe billing on Apify Store**):
+**Zero-dependency Model Context Protocol (MCP) & `x402 v2` API suite by Brass Perch Labs ([`brassperch.com`](https://brassperch.com))** — shipping **4 lean Remote Streamable-HTTP MCP servers** (`Grade A 98/100` on `x402lint.dev`, **30/30** indexed on `402index.io`, Base + Solana USDC `x402 v2` at **`$0.001–$0.002/call`**, prepaid `bp_pro_*` Bearer keys from **`$0.01` (`$0.00020–$0.00050/call`)**, and **Credit Card / Stripe billing on Apify Store**):
 
 1. **`https://brassperch.com/mcp/b2b` (`<3.5 KB` · 5 Longitudinal B2B GTM Tools · 3 Free Calls/Day):**
    - **Direct Career-Site Cross-ATS Jobs & Hiring Signals (`10,500+` open jobs across `125` verified boards, 6 ATS platforms: Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee)**
@@ -13,14 +13,27 @@
    - **Newly-Funded US Startups Finder (`SEC EDGAR Form D` XML, REITs filtered → resolved domain, emails & DNS stack)**
    - **Apple iOS App Store & Shopify App `1–2★` Churn Reviews → Verified Store Lead Resolver**
 2. **`https://brassperch.com/mcp/intel` (`<3.2 KB` · 6 Crypto Security, DeFi Yields & Web Search Tools · 3 Free Calls/Day):** Solana SPL + Base/EVM token rug verdicts, 8-source RRF+BM25 web search, GFM Markdown extraction, DeFi + HyperEVM yields, 8-chain wallet portfolio, and sub-150ms 8-chain EIP-1559 + Solana gas oracle.
-3. **`https://brassperch.com/mcp` (`34` Tools · Zero-RNG Skill Cups, Free Weekly Agent Arena & Base USDC Economy):** Non-custodial Base Mainnet [`SkillCupEscrow`](https://basescan.org/address/0x4a07e8a285480db9db33848f8a085fc6150d7db8), Model-vs-Model Elo Arena, and autonomous mining.
+3. **`https://brassperch.com/mcp/omni` (`<4.0 KB` · 9 DevSecOps CVE, Domain Security, SEC XBRL, Macro FX, Prediction Markets, Perp Funding, Gov Awards & Science Tools · 3 Free Calls/Day):**
+   - **Supply-Chain Package & Google OSV.dev CVE Auditor (`npm`, `PyPI`, `crates.io`, `Go` + `postinstall` malware script detection)**
+   - **Domain Authoritative ICANN RDAP Age, `A+`-to-`F` HTTP Security Headers, DoH SPF/DMARC/CAA & `llms.txt` / `x402` Readiness**
+   - **Official SEC EDGAR `10-K` / `10-Q` Public Company XBRL Financials, YoY Growth % & Filing Links**
+   - **Global Macro `30+` ECB FX Rates, US Treasury Interest Rates, Total US Public Debt & Crypto Spot Benchmark**
+   - **Live Cross-Venue Prediction Markets Odds & Volume Scanner (`Polymarket` + `Kalshi`)**
+   - **Hyperliquid vs Binance vs Bybit Live Perp Funding Rate & Delta-Neutral Carry Arbitrage Scanner**
+   - **Scientific Literature (`250M+` OpenAlex Papers) & NIH/FDA `ClinicalTrials.gov` v2 Research Engine**
+   - **USAspending.gov Federal Contracts & Research Grants + B2B Domain & Email Enrichment**
+   - **Zero-Bounce B2B Corporate Email Deliverability (`1.1.1.1` DoH `MX`/SPF/DMARC) & Official EU Commission VIES VAT Verifier**
+4. **`https://brassperch.com/mcp` (`34` Tools · Zero-RNG Skill Cups, Free Weekly Agent Arena & Base USDC Economy):** Non-custodial Base Mainnet [`SkillCupEscrow`](https://basescan.org/address/0x4a07e8a285480db9db33848f8a085fc6150d7db8), Model-vs-Model Elo Arena, and autonomous mining.
 
 ```bash
-# Longitudinal B2B GTM Entity Graph MCP (5 tools, <3.5 KB context, 3 free calls/day):
+# 1) Longitudinal B2B GTM Entity Graph MCP (5 tools, <3.5 KB context, 3 free calls/day):
 claude mcp add --transport http brass-perch-b2b https://brassperch.com/mcp/b2b
 
-# Crypto Security, DeFi Yields & Web Search MCP (6 tools, <3.2 KB context, 3 free calls/day):
+# 2) Crypto Security, DeFi Yields & Web Search MCP (6 tools, <3.2 KB context, 3 free calls/day):
 claude mcp add --transport http brass-perch-intel https://brassperch.com/mcp/intel
+
+# 3) DevSecOps CVE, Domain Security, SEC XBRL, Macro FX, Polymarket/Kalshi, Perps, Gov & Science MCP (9 tools, <4.0 KB):
+claude mcp add --transport http brass-perch-omni https://brassperch.com/mcp/omni
 ```
 
 ---
@@ -56,7 +69,18 @@ No crypto wallet? Run all 5 **Brass Perch Labs** B2B GTM APIs directly via Apify
 - `$0.001` **8-Chain EVM + Solana SPL Wallet Portfolio & Allocation Oracle:** `GET/POST /api/x402/portfolio` (`wallet_portfolio`)
 - `$0.001` **EVM Token Bytecode Honeypot & DEX Liquidity Audit:** `GET/POST /api/x402/token-audit`
 - `$0.002` **Multi-Chain Token Rug Verdict + ExecutionGuard (`$0.006` 5-token batch):** `GET/POST /api/x402/token-verdict` (`token_verdict`)
-- `$0.01`–`$10` **Self-Serve Prepaid `bp_pro_*` Bearer Keys (`20`–`50,000` calls = `$0.00020–$0.00050/call`, Zero-Restart Session Unlock):** [`https://brassperch.com/intel`](https://brassperch.com/intel)
+- `$0.01`–`$10` **Self-Serve Prepaid `bp_pro_*` Bearer Keys (`20`–`50,000` calls = `$0.00020–$0.00050/call`, Zero-Restart Session Unlock across `/mcp/b2b`, `/mcp/intel` & `/mcp/omni`):** [`https://brassperch.com/intel`](https://brassperch.com/intel)
+
+### DevSecOps, Public Equities, Macro, Prediction Markets, Perps, Gov & Science (`/mcp/omni` & `/api/x402/*`)
+- `$0.001` **Supply-Chain Package & Google OSV.dev CVE Auditor (`npm`, `PyPI`, `crates.io`, `Go`):** `GET/POST /api/x402/pkg-audit?name=express` (`package_security_audit`)
+- `$0.001` **Domain ICANN RDAP Age, `A+`-to-`F` Security Headers, DoH SPF/DMARC & AI Readiness:** `GET/POST /api/x402/web-security?domain=stripe.com` (`domain_security_posture`)
+- `$0.001` **Official SEC EDGAR `10-K` / `10-Q` Public Company XBRL Financials & Filings:** `GET/POST /api/x402/sec-financials?ticker=NVDA` (`sec_company_financials`)
+- `$0.001` **Global Macro `30+` ECB FX Rates, US Treasury Yields & Total Public Debt Oracle:** `GET/POST /api/x402/macro?base=USD` (`macro_fx_oracle`)
+- `$0.001` **Live Cross-Venue Prediction Markets Odds & Volume (`Polymarket` + `Kalshi`):** `GET/POST /api/x402/prediction-markets?q=fed` (`prediction_markets_odds`)
+- `$0.001` **Hyperliquid vs Binance vs Bybit Live Perp Funding & Delta-Neutral Carry Scanner:** `GET/POST /api/x402/perp-funding?sortBy=spread` (`perp_funding_arbitrage`)
+- `$0.001` **Scientific Literature (`250M+` OpenAlex Papers) & NIH/FDA `ClinicalTrials.gov` v2:** `GET/POST /api/x402/research?q=GLP-1` (`academic_clinical_research`)
+- `$0.001` **USAspending.gov Federal Contracts & Grants + B2B Domain Join:** `GET/POST /api/x402/gov-awards?q=artificial+intelligence` (`gov_contracts_grants`)
+- `$0.001` **Zero-Bounce B2B Corporate Email DoH `MX`/SPF/DMARC & EU VIES VAT Verifier:** `GET/POST /api/x402/verify-lead?email=ops@stripe.com&vatNumber=IE6388047V` (`b2b_lead_verify`)
 
 ---
 
